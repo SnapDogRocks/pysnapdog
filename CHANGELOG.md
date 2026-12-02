@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/SnapDogRocks/pysnapdog/compare/v0.5.0...v0.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* describe the release route through the PyPI trusted publisher ([#27](https://github.com/SnapDogRocks/pysnapdog/issues/27)) ([ee5e05e](https://github.com/SnapDogRocks/pysnapdog/commit/ee5e05e2ecaf0d8eb93473899e0a4b6dba044789))
+
 ## [0.5.0](https://github.com/SnapDogRocks/pysnapdog/compare/v0.4.0...v0.5.0) (2026-11-15)
 
 
