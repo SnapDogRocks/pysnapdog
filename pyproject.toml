@@ -17,7 +17,9 @@ classifiers = [
   "Framework :: AsyncIO",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Home Automation",
   "Topic :: Multimedia :: Sound/Audio",
   "Typing :: Typed",
@@ -28,6 +30,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/SnapDogRocks/pysnapdog"
+Documentation = "https://github.com/SnapDogRocks/pysnapdog#readme"
 Repository = "https://github.com/SnapDogRocks/pysnapdog"
 Issues = "https://github.com/SnapDogRocks/pysnapdog/issues"
 Changelog = "https://github.com/SnapDogRocks/pysnapdog/blob/main/CHANGELOG.md"
