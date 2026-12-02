@@ -44,6 +44,12 @@ pull request texts and branch names are written in English.
 One pull request carries one kind of change. A fix that travels with a `feat` is filed under
 Features in the changelog, where nobody looks for it.
 
+## Releases
+
+release-please opens a release pull request. Merging it creates the tag and starts
+`release.yml`, which uploads to PyPI through the trusted publisher of the `release`
+environment. No PyPI token is stored in the repository.
+
 ## Branches
 
 `type/short-description`, with the same types as above, for example `feat/zone-control`.
