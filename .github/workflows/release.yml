@@ -1,7 +1,6 @@
 # Publishes a release to PyPI. Started by release-please.yml for the draft release it created,
-# or by hand for a tag that exists. The first upload uses the PYPI_TOKEN of the release
-# environment. Once the project exists on PyPI, a trusted publisher replaces the token
-# (id-token: write, no password) and the secret is deleted.
+# or by hand for a tag that exists. The upload uses the PyPI trusted publisher for this
+# workflow and the release environment (OIDC, no stored token).
 name: Release
 
 on:
@@ -14,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: release-${{ inputs.tag }}
@@ -27,12 +27,10 @@ jobs:
       - name: Preflight
         env:
           TAG: ${{ inputs.tag }}
-          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad tag: $TAG"; exit 1; }
-          [ -n "$PYPI_TOKEN" ] || { echo "PYPI_TOKEN is empty"; exit 1; }
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -59,9 +57,7 @@ jobs:
           uv build --out-dir dist
 
       - name: Upload to PyPI
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: uv publish dist/*
+        run: uv publish --trusted-publishing always dist/*
 
       - name: Verify that PyPI serves exactly what was built
         env:
